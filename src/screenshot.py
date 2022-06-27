@@ -132,7 +132,7 @@ if __name__=="__main__":
     if len(sys.argv) != 2 :
         print("Usage : ", sys.argv[0], " screenshot.png")
         exit()
-    coucou=screenshot(sys.argv[1])
+    coucou=Screenshot(sys.argv[1])
     print(len(coucou.image), len(coucou.image[0]))
     plt.imshow(coucou.image)
     plt.show()
