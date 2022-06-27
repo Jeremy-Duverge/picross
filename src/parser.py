@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 
+from asyncore import loop
 import matplotlib.pyplot as plt
 import matplotlib.image as mpimg
 
 
-class screenshot:
+class Screenshot:
 
     image_name = ""
     image = None
@@ -90,10 +91,48 @@ class screenshot:
                 print("Right vertical line found :   x = ", x+self.x_offset)
                 return
         
+    def find_horizontal_lines(self):
+        y_of_lines = []
+        for y in range(self.y_max):
+            all_black = True
+            for x in range(self.x_max):
+                if self.image[y,x]>0.7:
+                    all_black = False
+                    break
+            if all_black:
+                y_of_lines.append(y)
+        return clean_doublons(y_of_lines)
+
+    def find_vertical_lines(self):
+        x_of_lines = []
+        for x in range(self.x_max):
+            all_black = True
+            for y in range(self.y_max):
+                if self.image[y,x]>0.7:
+                    all_black = False
+                    break
+            if all_black :
+                x_of_lines.append(x)
+        return clean_doublons(x_of_lines)
+
+
+def clean_doublons(tab):
+    j = 0  ;  i = 0
+    new_tab = []
+    while i < len(tab)-1:
+        if tab[i+1] > tab[i] + 1:
+            new_tab.append(tab[(i+j)//2])
+            j = i+1
+        i += 1
+    new_tab.append(tab[(i+j)//2])
+    return new_tab
 
 
 if __name__=="__main__":
     import sys
+    if len(sys.argv) != 2 :
+        print("Usage : ", sys.argv[0], " screenshot.png")
+        exit()
     coucou=screenshot(sys.argv[1])
     print(len(coucou.image), len(coucou.image[0]))
     plt.imshow(coucou.image)
