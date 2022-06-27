@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 
-from asyncore import loop
 import matplotlib.pyplot as plt
 import matplotlib.image as mpimg
 
