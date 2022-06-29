@@ -91,15 +91,16 @@ class Screenshot:
                 print("Right vertical line found :   x = ", x+self.x_offset)
                 return
 
-    def purify(self):
-        for j, y in enumerate(self.image):
+    @staticmethod
+    def purify(image):
+        for j, y in enumerate(image):
             for i, x in enumerate(y):
                 if x > 0.7:
-                    self.image[j,i] = 1.
+                    image[j,i] = 1.
                 elif x < 0.3:
-                    self.image[j,i] = 0.
+                    image[j,i] = 0.
                 else:
-                    self.image[j,i] = 0.5
+                    image[j,i] = 0.5
 
     def find_horizontal_lines(self):
         y_of_lines = []
@@ -125,7 +126,7 @@ class Screenshot:
                 x_of_lines.append(x)
         return clean_doublons(x_of_lines)
 
-    def build_image_to_print(self, y1 = 0, y2 = 0, x1 = 0, x2 = 0):
+    def build_image_to_print(self, y1, y2, x1, x2):
         if  not x2:
             x2 = len(self.image[0])
         if not y2:
@@ -136,7 +137,9 @@ class Screenshot:
         for i in range(x_len):
             for j in range(y_len):
                 for k in range(3):
-                    new_image[j,i,k] = self.image[j,i]
+                    new_image[j,i,k] = self.image[j+y1,i+x1]
+        for k in range(3):
+            Screenshot.purify(new_image[:,:,k])
         return new_image
 
 def clean_doublons(tab):
