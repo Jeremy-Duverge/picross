@@ -97,12 +97,3 @@ class Grid:
 if __name__=="__main__":
     my_grid = Grid("../ressources/screen3.png")
     print(my_grid)
-    for col in my_grid._columns :
-        print(col)
-    for row in my_grid._rows:
-        print(row)
-    my_bool = True
-    for i in range(len(my_grid._columns)):
-        for j in range(len(my_grid._rows)):
-            my_bool = (my_grid._columns[i]._cells[j] is my_grid._rows[j]._cells[i])
-    print(my_bool)
