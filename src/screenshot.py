@@ -125,7 +125,7 @@ class Screenshot:
                 x_of_lines.append(x)
         return clean_doublons(x_of_lines)
 
-    def build_image_to_print(self, x1 = 0, x2 = 0, y1 = 0, y2 = 0):
+    def build_image_to_print(self, y1 = 0, y2 = 0, x1 = 0, x2 = 0):
         if  not x2:
             x2 = len(self.image[0])
         if not y2:

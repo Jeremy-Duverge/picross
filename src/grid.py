@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 
+import numpy as np
+
 
 from screenshot import Screenshot
 
@@ -58,6 +60,9 @@ class Grid:
     _columns = None
     _x = None
     _y = None
+    _step_x = 0
+    _step_y = 0
+    _screenshot = None
 
     def __init__(self, png_file):
         self.set_x_and_y(png_file)
@@ -66,34 +71,36 @@ class Grid:
     def set_rows_and_cols(self):
         self._rows = []
         self._columns = []
-        for _, x in enumerate(self._x):
+        for x in self._x:
             self._columns.append(Column(x))
-        for _, y in enumerate(self._y):
+        for y in self._y:
             self._rows.append(Row(y))
         for i, x in enumerate(self._x):
             for j, y in enumerate(self._y):
-                cell = Cell(x,y)
+                cell = Cell(x+.5*self._step_x, y+.5*self._step_y)
                 self._columns[i].add_cell(cell)
                 self._rows[j].add_cell(cell)
             
     def __repr__(self):
         return f"_x : {self._x}\n_y : {self._y}\n"
 
-    def set_x_and_y(self, png_file):
-        my_screen = Screenshot(png_file)
-        x = my_screen.find_vertical_lines()
-        y = my_screen.find_horizontal_lines()
-        nx = len(x) - 2
-        ny = len(y) - 2
+    def set_x_and_y(self, my_screen):
+        assert isinstance(my_screen, Screenshot)
+        self._screenshot = my_screen
+        self._x = np.array(my_screen.find_vertical_lines())[1:-1]
+        self._y = np.array(my_screen.find_horizontal_lines())[1:-1]
+        nx = self._x.size
+        ny = self._y.size
         print(nx," columns found")
         print(ny," rows found")
-        if nx < 1 | ny < 1 :
+        if nx < 10 | ny < 10 :
             print("Invalid size of grid")
             exit(3)
-        self._x = [((x[i+2]+x[i+1])/2) for i in range(nx)]
-        self._y = [((y[i+2]+y[i+1])/2) for i in range(ny)]
+        self._step_x = round((self._x[-1]-self._x[0])/(nx-1))
+        self._step_y = round((self._y[-1]-self._y[0])/(ny-1))
 
 
 if __name__=="__main__":
-    my_grid = Grid("../ressources/screen3.png")
+    my_screenshot = Screenshot("../ressources/screen3.png")
+    my_grid = Grid(my_screenshot)
     print(my_grid)

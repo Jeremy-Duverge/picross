@@ -24,7 +24,8 @@ def test_grid(file_list):
 
     for my_file in file_list:
 
-        my_grid = Grid(my_file)
+        my_screenshot = Screenshot(my_file)
+        my_grid = Grid(my_screenshot)
 
         assert len(my_grid._rows) == len(my_grid._y)
         assert len(my_grid._columns) == len(my_grid._x)
