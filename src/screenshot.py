@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.image as mpimg
 
@@ -89,7 +90,17 @@ class Screenshot:
                 self.image = self.image[:,:x]
                 print("Right vertical line found :   x = ", x+self.x_offset)
                 return
-        
+
+    def purify(self):
+        for j, y in enumerate(self.image):
+            for i, x in enumerate(y):
+                if x > 0.7:
+                    self.image[j,i] = 1.
+                elif x < 0.3:
+                    self.image[j,i] = 0.
+                else:
+                    self.image[j,i] = 0.5
+
     def find_horizontal_lines(self):
         y_of_lines = []
         for y in range(self.y_max):
@@ -114,6 +125,19 @@ class Screenshot:
                 x_of_lines.append(x)
         return clean_doublons(x_of_lines)
 
+    def build_image_to_print(self, x1 = 0, x2 = 0, y1 = 0, y2 = 0):
+        if  not x2:
+            x2 = len(self.image[0])
+        if not y2:
+            y2 = len(self.image)
+        x_len = x2-x1
+        y_len = y2-y1
+        new_image = np.zeros([y_len, x_len, 3])
+        for i in range(x_len):
+            for j in range(y_len):
+                for k in range(3):
+                    new_image[j,i,k] = self.image[j,i]
+        return new_image
 
 def clean_doublons(tab):
     j = 0  ;  i = 0
