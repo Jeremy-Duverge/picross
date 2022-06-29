@@ -37,9 +37,17 @@ def test_grid(file_list):
             for j, row in enumerate(my_grid._rows):
                 assert col._cells[j] is row._cells[i]
 
+def test_get_numbers(file_list):
+
+    my_file = file_list
+    my_screenshot = Screenshot(my_file)
+    my_grid = Grid(my_screenshot)
+    my_grid.find_input_numbers()
+
 if __name__=="__main__":
 
     file_list = [f"../ressources/screen{i}.png" for i in range(1,4)]
     
-    test_screenshot(file_list)
-    test_grid(file_list)
+    #test_screenshot(file_list)
+    #test_grid(file_list)
+    test_get_numbers(file_list[2])
