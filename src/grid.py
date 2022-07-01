@@ -20,7 +20,6 @@ class Cell:
     def __repr__(self):
         return f"Cell    x : {self._x}     _y : {self._y}      final_state : {self._final_state}"
 
-
 class Row:
 
     _y = 0
@@ -29,6 +28,7 @@ class Row:
 
     def __init__(self,y):
         self._y = y
+        self._inputs = []
 
     def add_cell(self, cell):
         if self._cells is None :
@@ -46,6 +46,7 @@ class Column:
 
     def __init__(self, x):
         self._x = x
+        self._inputs = []
 
     def add_cell(self, cell):
         if self._cells is None :
