@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 
 from grid import Grid
 from screenshot import Screenshot
+from number_recognizer import NumberRecognizer
 
 
 def test_screenshot(file_list):
@@ -44,10 +45,21 @@ def test_get_numbers(file_list):
     my_grid = Grid(my_screenshot)
     my_grid.find_input_numbers()
 
+def test_number_recognizer():
+    file = "/home/jeremy/Picross/ressources/screen2.png"
+    my_screenshot = Screenshot(file)
+    my_grid = Grid(my_screenshot)
+    my_grid.find_input_numbers()
+    print([row._inputs for row in my_grid._rows])
+    print([col._inputs for col in my_grid._columns])
+
+
+
 if __name__=="__main__":
 
     file_list = [f"/home/jeremy/Picross/ressources/screen{i}.png" for i in range(1,4)]
     
     #test_screenshot(file_list)
     #test_grid(file_list)
-    test_get_numbers(file_list[2])
+    #test_get_numbers(file_list[1])
+    test_number_recognizer()

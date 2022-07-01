@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 
 
 from screenshot import Screenshot
+from number_recognizer import NumberRecognizer
 
 
 class Cell:
@@ -102,32 +103,26 @@ class Grid:
         self._step_x = round((self._x[-1]-self._x[0])/(nx-1))
         self._step_y = round((self._y[-1]-self._y[0])/(ny-1))
 
-
     def find_input_numbers(self):
+        number_recognizer = NumberRecognizer()
         nb_inputs_of_rows = round(self._x[0]/self._step_x)
-        print(nb_inputs_of_rows)
         for row in self._rows:
             y = row._y
             for i in range(nb_inputs_of_rows):
                 x = i*self._step_x
-                cell_to_check = self._screenshot.build_image_to_print(y, y+self._step_y, x, x+self._step_x)
-                plt.imsave(f"images_test/img{y}_{x}_gauche.png", cell_to_check)
-                #number = what_number_is_it(cell_to_check)
-                #assert number is not None
-                #if number:
-                #    row._inputs.append(number)
+                cell_to_check = np.array(self._screenshot.image[y+2 : y+self._step_y-2, x+2 : x+self._step_x-2])
+                number = number_recognizer.recognize_this_number(Screenshot.purify(cell_to_check))
+                if number:
+                    row._inputs.append(number)
         nb_inputs_of_cols = round(self._y[0]/self._step_y)
-        print(nb_inputs_of_cols)
         for col in self._columns:
             x = col._x
             for j in range(nb_inputs_of_cols):
                 y = j*self._step_y
-                cell_to_check = self._screenshot.build_image_to_print(y, y+self._step_y, x, x+self._step_x)
-                plt.imsave(f"images_test/img{y}_{x}_haut.png", cell_to_check)
-                #number = what_number_is_it(cell_to_check)
-                #assert number is not None
-                #if number:
-                #    row._inputs.append(number)
+                cell_to_check = np.array(self._screenshot.image[y+2 : y+self._step_y-2, x+2 : x+self._step_x-2])
+                number = number_recognizer.recognize_this_number(Screenshot.purify(cell_to_check))
+                if number:
+                    col._inputs.append(number)
 
 if __name__=="__main__":
     my_screenshot = Screenshot("../ressources/screen3.png")
