@@ -46,7 +46,7 @@ def test_get_numbers(file_list):
 
 if __name__=="__main__":
 
-    file_list = [f"../ressources/screen{i}.png" for i in range(1,4)]
+    file_list = [f"/home/jeremy/Picross/ressources/screen{i}.png" for i in range(1,4)]
     
     #test_screenshot(file_list)
     #test_grid(file_list)

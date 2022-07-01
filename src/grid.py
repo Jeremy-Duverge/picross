@@ -67,6 +67,7 @@ class Grid:
 
     def __init__(self, png_file):
         self.set_x_and_y(png_file)
+        png_file.purify_self()
         self.set_rows_and_cols()
 
     def set_rows_and_cols(self):

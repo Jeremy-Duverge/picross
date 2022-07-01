@@ -93,14 +93,17 @@ class Screenshot:
 
     @staticmethod
     def purify(image):
+        new_image = np.zeros(np.shape(image))
         for j, y in enumerate(image):
             for i, x in enumerate(y):
-                if x > 0.7:
-                    image[j,i] = 1.
-                elif x < 0.3:
-                    image[j,i] = 0.
+                if x > 0.5:
+                    new_image[j,i] = 1.
                 else:
-                    image[j,i] = 0.5
+                    new_image[j,i] = 0.
+        return new_image
+
+    def purify_self(self):
+        self.image = Screenshot.purify(self.image)
 
     def find_horizontal_lines(self):
         y_of_lines = []
@@ -138,8 +141,6 @@ class Screenshot:
             for j in range(y_len):
                 for k in range(3):
                     new_image[j,i,k] = self.image[j+y1,i+x1]
-        for k in range(3):
-            Screenshot.purify(new_image[:,:,k])
         return new_image
 
 def clean_doublons(tab):
