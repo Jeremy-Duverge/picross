@@ -71,6 +71,7 @@ class Grid:
         self.set_x_and_y(png_file)
         png_file.purify_self()
         self.set_rows_and_cols()
+        self.find_input_numbers()
 
     def set_rows_and_cols(self):
         self._rows = []
@@ -104,6 +105,10 @@ class Grid:
         self._step_y = round((self._y[-1]-self._y[0])/(ny-1))
 
     def find_input_numbers(self):
+        if self._columns[0]._inputs:
+            return
+        if self._rows[0]._inputs:
+            return
         number_recognizer = NumberRecognizer()
         nb_inputs_of_rows = round(self._x[0]/self._step_x)
         for row in self._rows:
