@@ -20,11 +20,21 @@ class NumberRecognizer:
         ref_files = len(os.listdir(numbers_dir))
         self._ref_images = []
         for file in range(ref_files) :
-            image = mpimg.imread(os.path.join(numbers_dir, f"{file+1}.png"))
-            self._ref_images.append(np.array(image[:,:,0]))
+            filename = os.path.join(numbers_dir, f"{file+1}.png")
+            self.init_one_ref_image(filename)
+
+
+    def init_one_ref_image(self, filename):
+        image = mpimg.imread(filename)
+        image = np.array(image[2:-2,2:-2,0]) # we also cut borders
+        image = Screenshot.purify(image)
+        image = NumberRecognizer.cut_arround_number(image)
+        image = NumberRecognizer.inflate(image)
+        self._ref_images.append(image)
 
     def recognize_this_number(self, test_image):
         test_image = Screenshot.purify(test_image[2:-2, 2:-2]) # we remove borders and grey pixels
+        test_image = NumberRecognizer.cut_arround_number(test_image)
         test_image = NumberRecognizer.inflate(test_image)
         (index, min_distance) = (0, np.sum((test_image-np.ones([len(test_image),len(test_image[0])]))**2))
         for i, ref_image in enumerate(self._ref_images):
@@ -32,12 +42,34 @@ class NumberRecognizer:
             if distance < min_distance:
                 (index, min_distance) = (i+1, distance)
         return(index)
-        
-    def compute_distance(test_image, ref_image):
+
+    @staticmethod
+    def cut_arround_number(image):
+        len_x = len(image[0])
+        len_y = len(image)
+        top = 0
+        bot = len_y-1
+        left = 0
+        right = len_x-1
+        while np.sum(image[top,:]) == len_x:
+            top += 1
+            if top == len_y: # case of all white image
+                return image
+        while np.sum(image[bot,:]) == len_x:
+            bot -= 1
+        while np.sum(image[:,left]) == len_y:
+            left += 1
+        while np.sum(image[:,right]) == len_y:
+            right -= 1
+        return np.array(image[top:bot, left:right])
+
+    def compute_distance(test_image, ref_image, max_offset=1):
         min_distance = len(test_image) * len(test_image[0])
-        for offset_x in range(-3,3):
-            for offset_y in range(-3,3):
-                new_distance = np.sum((test_image[offset_y+3:offset_y-3,offset_x+3:offset_x-3]-ref_image[5:-5,5:-5])**2)
+        for offset_x in range(-max_offset,max_offset):
+            for offset_y in range(-max_offset,max_offset):
+                image_difference = test_image[offset_y+max_offset:offset_y-max_offset,offset_x+max_offset:offset_x-max_offset] \
+                                  - ref_image[max_offset         :-max_offset        ,max_offset         :-max_offset]
+                new_distance = np.sum((image_difference)**2)
                 min_distance = min(min_distance, new_distance)
         return min_distance
 
