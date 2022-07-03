@@ -26,10 +26,12 @@ class Row:
     _y = 0
     _cells = None
     _inputs = None
+    possible_configurations = None
 
     def __init__(self,y):
         self._y = y
         self._inputs = []
+        self.possible_configurations = []
 
     def add_cell(self, cell):
         if self._cells is None :
@@ -44,10 +46,12 @@ class Column:
     _x = 0
     _cells = None
     _inputs = None
+    possible_configurations = None
 
     def __init__(self, x):
         self._x = x
         self._inputs = []
+        self.possible_configurations = []
 
     def add_cell(self, cell):
         if self._cells is None :
