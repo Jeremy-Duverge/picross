@@ -50,7 +50,7 @@ def test_number_recognizer():
     my_screenshot = Screenshot(file)
     my_grid = Grid(my_screenshot)
     my_grid.find_input_numbers()
-    print([row._inputs for row in my_grid._rows])
+    print([row._inputs for row in my_grid._rows],'\n')
     print([col._inputs for col in my_grid._columns])
 
 
