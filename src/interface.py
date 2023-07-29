@@ -1,30 +1,26 @@
 #!/usr/bin/env python3
 
 from ppadb.client import Client
+from PIL import Image
 
+class Interface:
 
-def init_connection():
-    adb = Client(host='127.0.0.1', port=5037)
-    devices = adb.devices()
+    device = None
 
+    def __init__(self):
+        adb = Client(host='127.0.0.1', port=5037)
+        devices = adb.devices()
+        if (len(devices) == 0):
+            print("Couldn't find any device")
+            exit(1)
+        self.device = devices[0]
 
-    if (len(devices) == 0):
-        print("Couldn't find any device")
-        exit(1)
+    def save_screenshot(self):
+        image = self.device.screencap()
+        with open ("/home/jeremy/Jeux/Picross/Mon_automate_en_python/src/screen.png",'wb') as f:
+            f.write(image)
 
-    return devices[0]
-
-
-
-
-
-
-
-
-
-
-
-
-if __name__=="__main__":
-    device = init_connection()
-    device.shell('input touchscreen tap 600 900')
+    def touch_screen_on_these_points(self, x, y):
+        for i in x:
+            for j in y:
+                self.device.shell(f'touchscreen tap {x} {y}')

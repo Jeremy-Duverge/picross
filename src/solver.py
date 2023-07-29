@@ -4,6 +4,7 @@
 from copy import deepcopy
 
 
+from interface import Interface
 from grid import Grid, Column, Row, Cell
 
 
@@ -11,11 +12,13 @@ class Solver:
 
     grid = None
     still_work_to_do = True
+    device = None
 
-    def __init__(self, grid):
+    def __init__(self, grid, device):
         self.grid = grid
         self.get_all_possible_configurations()
         something_changed = True
+        self.device = device
         while (self.still_work_to_do & something_changed):
             something_changed = self.one_round_over_grid()
     
@@ -39,9 +42,9 @@ class Solver:
         self.still_work_to_do = False
         one_cell_has_changed = False
         for row in self.grid._rows:
-            one_cell_has_changed = self.solve_one_line(row) | one_cell_has_changed
+            one_cell_has_changed = (self.solve_one_line(row) | one_cell_has_changed)
         for col in self.grid._columns:
-            one_cell_has_changed = self.solve_one_line(col) | one_cell_has_changed
+            one_cell_has_changed = (self.solve_one_line(col) | one_cell_has_changed)
         if not one_cell_has_changed:
             print("We looped over the grid and coun't find any more cells")
             return False
@@ -60,13 +63,15 @@ class Solver:
                     continue
                 one_cell_has_changed = True
                 cell._final_state = True
+                if self.device:
+                    self.device.shell(f"input touchscreen tap {cell._x} {cell._y}")
             elif possible_false[i]:
                 one_cell_has_changed = True
                 cell._final_state = False
         return one_cell_has_changed
 
     def remove_wrong_configurations(self, line):
-        for configuration in line.possible_configurations:
+        for configuration in reversed(line.possible_configurations):
             if not self.is_correct_configuration(line, configuration):
                 line.possible_configurations.remove(configuration)
     
@@ -106,7 +111,7 @@ class Solver:
                     return False
                 cells.remove(segment+elem)
         for cell in cells:
-            if line._cells[cell]._final_state:
+            if line._cells[cell]._final_state == True:
                 return False
         return True
     
@@ -153,7 +158,7 @@ if __name__=="__main__":
 
     from screenshot import Screenshot
 
-    file = "/home/jeremy/Picross/ressources/screen1.png"
+    file = "/home/jeremy/Jeux/Picross/Mon_automate_en_python//ressources/screen1.png"
     my_screenshot = Screenshot(file)
     my_grid = Grid(my_screenshot)
     my_solver = Solver(my_grid)

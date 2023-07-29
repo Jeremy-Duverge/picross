@@ -71,11 +71,14 @@ class Grid:
     _step_y = 0
     _screenshot = None
 
-    def __init__(self, png_file):
+    def __init__(self, png_file, without_build=False):
         self.set_x_and_y(png_file)
         png_file.purify_self()
         self.set_rows_and_cols()
-        self.find_input_numbers()
+        if not without_build:
+            self.find_input_numbers()
+            print([row._inputs for row in self._rows],'\n')
+            print([col._inputs for col in self._columns])
 
     def set_rows_and_cols(self):
         self._rows = []
@@ -86,7 +89,7 @@ class Grid:
             self._rows.append(Row(y))
         for i, x in enumerate(self._x):
             for j, y in enumerate(self._y):
-                cell = Cell(x+.5*self._step_x, y+.5*self._step_y)
+                cell = Cell(x+.5*self._step_x+self._screenshot.x_offset, y+.5*self._step_y+self._screenshot.y_offset)
                 self._columns[i].add_cell(cell)
                 self._rows[j].add_cell(cell)
             
@@ -132,6 +135,16 @@ class Grid:
                 number = number_recognizer.recognize_this_number(Screenshot.purify(cell_to_check))
                 if number:
                     col._inputs.append(number)
+
+    def get_final_cells_to_tap(self):
+        x = []
+        y = []
+        for row in self._rows:
+            for cell in row._cells:
+                if cell._final_state:
+                    x.append(cell._x + self._screenshot.x_offset)
+                    y.append(cell._y + self._screenshot.y_offset)
+        return x, y
 
 if __name__=="__main__":
     my_screenshot = Screenshot("../ressources/screen3.png")

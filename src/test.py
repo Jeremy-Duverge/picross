@@ -46,7 +46,7 @@ def test_get_numbers(file_list):
     my_grid.find_input_numbers()
 
 def test_number_recognizer():
-    file = "/home/jeremy/Picross/ressources/screen2.png"
+    file = "/home/jeremy/Jeux/Picross/Mon_automate_en_python//ressources/screen2.png"
     my_screenshot = Screenshot(file)
     my_grid = Grid(my_screenshot)
     my_grid.find_input_numbers()
@@ -57,7 +57,7 @@ def test_number_recognizer():
 
 if __name__=="__main__":
 
-    file_list = [f"/home/jeremy/Picross/ressources/screen{i}.png" for i in range(1,4)]
+    file_list = [f"/home/jeremy/Jeux/Picross/Mon_automate_en_python//ressources/screen{i}.png" for i in range(1,4)]
     
     #test_screenshot(file_list)
     #test_grid(file_list)
