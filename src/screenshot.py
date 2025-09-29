@@ -3,6 +3,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.image as mpimg
+from PIL import Image, ImageFilter
 
 
 class Screenshot:
@@ -19,7 +20,7 @@ class Screenshot:
 
     def __init__(self, some_name):
         self.image_name = some_name
-        self.image = mpimg.imread(self.image_name)[220:1330,:,2]
+        self.image = mpimg.imread(self.image_name)#[220:1331,:]
         self.cut_top()
         self.cut_bottom()
         self.cut_left()
